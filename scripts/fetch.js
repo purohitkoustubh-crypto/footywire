@@ -23,7 +23,7 @@ const img = (x) => (x.match(/<media:(?:thumbnail|content)[^>]*url="([^"]+)"/i) |
 
 async function load([source, url]) {
   try {
-    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 FootyWire-Aggregator" }, signal: AbortSignal.timeout(15000) });
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 GoalNewsRush-Aggregator" }, signal: AbortSignal.timeout(15000) });
     const xml = await r.text();
     return (xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || []).slice(0, 15).map((it) => ({
       title: clean(tag(it, "title")),
