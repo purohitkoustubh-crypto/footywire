@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FootyWire – Latest Football News</title>
+<meta name="description" content="Latest football headlines from the top 10 football news sites, updated every hour.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<!-- ADSENSE: uncomment and replace ca-pub-XXXX after approval
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<style>
+:root{--bg:#f2f4ef;--card:#fff;--ink:#14201b;--mut:#5d6b64;--pitch:#0e3b2e;--card-y:#f5c400;--line:#d9ded6}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1511;--card:#13211b;--ink:#e8eee9;--mut:#93a39a;--pitch:#06251c;--line:#24352d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--card-y);outline-offset:2px}
+header{background:var(--pitch);color:#fff;border-bottom:4px solid var(--card-y)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{font:700 32px/1 'Barlow Condensed',sans-serif;letter-spacing:.5px}.logo b{background:var(--card-y);color:#14201b;padding:0 8px;margin-left:4px;border-radius:2px}
+#upd{font-size:14px;opacity:.85}
+.tools{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+.tools input{flex:0 0 200px;padding:8px 12px;border-radius:20px;border:0;font:inherit}
+.chip{flex:0 0 auto;border:1px solid #ffffff55;background:transparent;color:#fff;padding:6px 14px;border-radius:20px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--card-y);color:#14201b;border-color:var(--card-y)}
+.ad{background:repeating-linear-gradient(45deg,transparent 0 10px,#8881 10px 20px);border:1px dashed var(--line);color:var(--mut);display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;overflow:hidden}
+.ad ins{display:block;width:100%}
+.lb{min-height:90px;margin:16px 0}.rect{min-height:250px}.tall{min-height:600px;position:sticky;top:16px}
+main.layout{display:grid;grid-template-columns:1fr 300px;gap:24px;padding-bottom:80px}
+.hero{display:block;position:relative;min-height:340px;border-radius:6px;overflow:hidden;background:var(--pitch) center/cover;color:#fff;margin-bottom:20px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#000d)}
+.hero div{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:20px}
+.hero h2{font:700 clamp(28px,4vw,44px)/1.05 'Barlow Condensed',sans-serif;margin:6px 0 0}
+.src{font-size:13px;color:var(--mut);display:flex;gap:8px}.hero .src{color:#fff}
+.src b{background:var(--card-y);color:#14201b;padding:0 6px;border-radius:2px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover h3{text-decoration:underline}
+.card .im{aspect-ratio:16/9;background:var(--pitch) center/cover}
+.card .b{padding:12px;display:flex;flex-direction:column;gap:6px}
+.card h3{font:700 21px/1.1 'Barlow Condensed',sans-serif;margin:0}
+.card p{margin:0;color:var(--mut);font-size:14px}
+.infeed{grid-column:1/-1;min-height:120px}
+aside{display:flex;flex-direction:column;gap:16px}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:24px 0 100px;color:var(--mut);font-size:13px}
+.anchor{display:none;position:fixed;left:0;right:0;bottom:0;height:50px;z-index:9;background:var(--card)}
+@media(max-width:860px){main.layout{grid-template-columns:1fr}aside{display:none}.anchor{display:flex}}
+@media(prefers-reduced-motion:no-preference){.hero{transition:filter .2s}.hero:hover{filter:brightness(1.08)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><a class="logo" href="/">FOOTY<b>WIRE</b></a><span id="upd">Loading…</span></div>
+  <div class="tools"><input id="q" type="search" placeholder="Search headlines" aria-label="Search headlines"><span id="chips" style="display:flex;gap:8px"></span></div>
+</div></header>
+
+<div class="wrap">
+  <!-- AD 1: leaderboard (728x90 / responsive) -->
+  <div class="ad lb" data-slot="LEADERBOARD">Advertisement</div>
+  <main class="layout">
+    <section><a id="hero" class="hero" href="#" target="_blank" rel="noopener"><div></div></a><div id="grid" class="grid" aria-live="polite"></div></section>
+    <aside>
+      <!-- AD 2 & 3: sidebar -->
+      <div class="ad rect" data-slot="SIDEBAR_RECT">Advertisement</div>
+      <div class="ad tall" data-slot="SIDEBAR_TALL">Advertisement</div>
+    </aside>
+  </main>
+</div>
+<div class="ad anchor" data-slot="MOBILE_ANCHOR">Advertisement</div>
+<footer><div class="wrap">Headlines are linked from their original publishers; all rights belong to them. Updated hourly. © FootyWire</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ago=d=>{const m=Math.max(1,Math.round((Date.now()-new Date(d))/6e4));return m<60?m+"m ago":m<1440?Math.round(m/60)+"h ago":Math.round(m/1440)+"d ago"};
+let items=[],src="All";
+// Turns every .ad placeholder into a real AdSense unit once you set your IDs.
+const ADSENSE_CLIENT="", SLOTS={}; // e.g. SLOTS={LEADERBOARD:"1234567890", ...}
+function initAds(root=document){root.querySelectorAll(".ad[data-slot]").forEach(el=>{
+  const id=SLOTS[el.dataset.slot]; if(!ADSENSE_CLIENT||!id||el.dataset.on)return; el.dataset.on=1;
+  el.innerHTML=`<ins class="adsbygoogle" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${id}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+  try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})}
+function render(){
+  const q=$("#q").value.toLowerCase();
+  const list=items.filter(i=>(src==="All"||i.source===src)&&(i.title+i.summary).toLowerCase().includes(q));
+  const h=list.find(i=>i.image)||list[0], rest=list.filter(i=>i!==h);
+  $("#hero").style.display=h?"block":"none";
+  if(h){$("#hero").href=h.link;$("#hero").style.backgroundImage=h.image?`url("${esc(h.image)}")`:"";
+    $("#hero div").innerHTML=`<div class="src"><b>${esc(h.source)}</b>${ago(h.date)}</div><h2>${esc(h.title)}</h2>`}
+  $("#grid").innerHTML=rest.length?rest.map((i,n)=>
+    (n&&n%6===0?`<div class="ad infeed" data-slot="INFEED">Advertisement</div>`:"")+
+    `<a class="card" href="${esc(i.link)}" target="_blank" rel="noopener"><div class="im" ${i.image?`style="background-image:url('${esc(i.image)}')"`:""}></div><div class="b"><div class="src"><b>${esc(i.source)}</b>${ago(i.date)}</div><h3>${esc(i.title)}</h3><p>${esc(i.summary)}</p></div></a>`).join(""):`<div class="empty">No stories match. Try another source or search.</div>`;
+  initAds($("#grid"));
+}
+async function load(){
+  try{
+    const r=await fetch("data/news.json?t="+Math.floor(Date.now()/36e5));const d=await r.json();items=d.items;
+    $("#upd").textContent="Updated "+ago(d.updated);
+    const names=["All",...new Set(items.map(i=>i.source))];
+    $("#chips").innerHTML=names.map(n=>`<button class="chip" aria-pressed="${n===src}" data-s="${esc(n)}">${esc(n)}</button>`).join("");
+    render();
+  }catch(e){$("#upd").textContent="News unavailable";$("#grid").innerHTML=`<div class="empty">Couldn't load news. Refresh in a moment.</div>`}
+}
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;src=b.dataset.s;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()};
+$("#q").oninput=render;
+load();setInterval(load,36e5);initAds();
+</script>
+</body>
+</html>
